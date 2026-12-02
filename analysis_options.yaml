@@ -1,0 +1,35 @@
+# Analysis options for a professional Flutter package.
+# Uses flutter_lints for Flutter-specific rules on top of Dart best practices.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Documentation
+    - public_member_api_docs
+
+    # Style & clarity
+    - always_declare_return_types
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - avoid_positional_boolean_parameters
+    - sort_constructors_first
+    - sort_unnamed_constructors_first
+
+    # Safety
+    - avoid_dynamic_calls
+    - unawaited_futures
+    - cancel_subscriptions
+    - close_sinks
+
+    # Performance
+    - avoid_unnecessary_containers
+    - use_decorated_box
