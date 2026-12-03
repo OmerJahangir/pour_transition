@@ -38,7 +38,6 @@ class PourTransition extends StatefulWidget {
     required this.animation,
     required this.child,
     this.origin,
-    this.color,
     this.curve = defaultCurve,
     this.reverseCurve,
     this.wobble = 1,
@@ -46,8 +45,13 @@ class PourTransition extends StatefulWidget {
     this.pull,
   });
 
-  /// The curve used when no other curve is given.
-  static const Curve defaultCurve = Cubic(0.45, 0.05, 0.2, 1.0);
+  /// The pour curve used when no other curve is given: the splash grows from
+  /// a small drop, opens out and eases to rest.
+  static const Curve defaultCurve = Cubic(0.45, 0.0, 0.35, 1.0);
+
+  /// The drain curve used when no reverse curve is given. It is the same as
+  /// [defaultCurve], so the drain plays the pour backwards.
+  static const Curve defaultReverseCurve = defaultCurve;
 
   /// Drives the pour. 0 shows nothing, 1 shows [child] fully.
   final Animation<double> animation;
@@ -59,15 +63,11 @@ class PourTransition extends StatefulWidget {
   /// `TapDownDetails.globalPosition`. Null means the centre of the screen.
   final Offset? origin;
 
-  /// Optional colour that leads the pour front before [child] shows through,
-  /// such as the colour of the tapped item. Null pours [child] directly.
-  final Color? color;
-
   /// Curve applied to [animation] while it runs forward.
   final Curve curve;
 
   /// Curve applied to [animation] while it runs in reverse. Defaults to
-  /// [curve].
+  /// [defaultReverseCurve].
   final Curve? reverseCurve;
 
   /// How wobbly the liquid edge is. 0 gives a clean circle, 1 is the default
@@ -90,7 +90,6 @@ class PourTransition extends StatefulWidget {
   /// use `PourPage` or `PourPageRoute` for that.
   static PourTransitionsBuilder transitionsBuilder({
     Offset? origin,
-    Color? color,
     Curve curve = defaultCurve,
     Curve? reverseCurve,
     double wobble = 1,
@@ -98,7 +97,6 @@ class PourTransition extends StatefulWidget {
     return (context, animation, secondaryAnimation, child) => PourTransition(
       animation: animation,
       origin: origin,
-      color: color,
       curve: curve,
       reverseCurve: reverseCurve,
       wobble: wobble,
@@ -145,7 +143,7 @@ class _PourTransitionState extends State<PourTransition> {
   CurvedAnimation _makeCurved() => CurvedAnimation(
     parent: widget.animation,
     curve: widget.curve,
-    reverseCurve: widget.reverseCurve ?? widget.curve,
+    reverseCurve: widget.reverseCurve ?? PourTransition.defaultReverseCurve,
   );
 
   @override
@@ -171,7 +169,6 @@ class _PourTransitionState extends State<PourTransition> {
         progress: progress.value,
         origin: widget.origin,
         pull: pull?.value,
-        color: widget.color,
         wobble: widget.wobble,
         child: child,
       ),
@@ -185,7 +182,6 @@ class _PourBox extends SingleChildRenderObjectWidget {
     required this.progress,
     required this.origin,
     required this.pull,
-    required this.color,
     required this.wobble,
     super.child,
   });
@@ -193,7 +189,6 @@ class _PourBox extends SingleChildRenderObjectWidget {
   final double progress;
   final Offset? origin;
   final Offset? pull;
-  final Color? color;
   final double wobble;
 
   @override
@@ -201,7 +196,6 @@ class _PourBox extends SingleChildRenderObjectWidget {
     progress: progress,
     origin: origin,
     pull: pull,
-    color: color,
     wobble: wobble,
   );
 
@@ -211,7 +205,6 @@ class _PourBox extends SingleChildRenderObjectWidget {
       ..progress = progress
       ..origin = origin
       ..pull = pull
-      ..color = color
       ..wobble = wobble;
   }
 }

@@ -28,7 +28,6 @@ import 'tap.dart';
 class PourPageTransitionsBuilder extends PageTransitionsBuilder {
   /// Creates the builder.
   const PourPageTransitionsBuilder({
-    this.color,
     this.duration = kPourDuration,
     this.reverseDuration = kPourReverseDuration,
     this.curve = PourTransition.defaultCurve,
@@ -37,9 +36,6 @@ class PourPageTransitionsBuilder extends PageTransitionsBuilder {
     this.allowBackGesture,
     this.followTaps = true,
   });
-
-  /// Optional colour that leads every pour front.
-  final Color? color;
 
   /// How long a pour takes when a page is pushed.
   final Duration duration;
@@ -50,7 +46,7 @@ class PourPageTransitionsBuilder extends PageTransitionsBuilder {
   /// Curve of the pour.
   final Curve curve;
 
-  /// Curve of the drain. Defaults to [curve].
+  /// Curve of the drain. Defaults to [PourTransition.defaultReverseCurve].
   final Curve? reverseCurve;
 
   /// How wobbly the liquid edge is, 0 to 3.
@@ -102,7 +98,6 @@ class PourPageTransitionsBuilder extends PageTransitionsBuilder {
       allowBackGesture:
           allowBackGesture ?? pourBackGestureDefault(defaultTargetPlatform),
       origin: state.origin,
-      color: color,
       curve: curve,
       reverseCurve: reverseCurve,
       wobble: wobble,

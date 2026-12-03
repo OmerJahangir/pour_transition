@@ -8,12 +8,10 @@ class DetailScreen extends StatelessWidget {
   const DetailScreen({
     super.key,
     required this.swatch,
-    this.leadWithTint = true,
     this.onOpenTint,
   });
 
   final Swatch swatch;
-  final bool leadWithTint;
 
   /// Opens a tint. Defaults to pushing a [PourPageRoute].
   final void Function(Swatch tint, Offset origin)? onOpenTint;
@@ -96,8 +94,7 @@ class DetailScreen extends StatelessWidget {
     Navigator.of(context).push(
       PourPageRoute<void>(
         origin: origin,
-        color: leadWithTint ? tint.lead : null,
-        builder: (_) => DetailScreen(swatch: tint, leadWithTint: leadWithTint),
+        builder: (_) => DetailScreen(swatch: tint),
       ),
     );
   }

@@ -112,7 +112,6 @@ void main() {
         navigator.currentState!.push(
           PourPageRoute<void>(
             origin: const Offset(100, 200),
-            color: const Color(0xFF3366FF),
             builder: (_) => _screen(_detail, const Color(0xFFFF0000)),
           ),
         ),
@@ -124,7 +123,6 @@ void main() {
       expect(render.progress, greaterThan(0));
       expect(render.progress, lessThan(1));
       expect(render.origin, const Offset(100, 200));
-      expect(render.color, const Color(0xFF3366FF));
       expect(find.byKey(_home), findsOneWidget);
       expect(find.byKey(_detail), findsOneWidget);
 

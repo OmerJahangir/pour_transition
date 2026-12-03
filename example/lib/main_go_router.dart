@@ -44,7 +44,6 @@ final GoRouter _router = GoRouter(
             return PourPage<void>(
               key: state.pageKey,
               origin: state.extra as Offset?,
-              color: swatch.lead,
               child: DetailScreen(
                 swatch: swatch,
                 onOpenTint: (tint, origin) => context.push(

@@ -20,9 +20,6 @@ class Swatch {
       ? const Color(0xFF1B1B1F)
       : const Color(0xFFFFFFFF);
 
-  /// A deeper shade that leads the pour front.
-  Color get lead => Color.lerp(color, const Color(0xFF000000), 0.28)!;
-
   /// Lighter and darker variations, for nested pours.
   List<Swatch> get tints => <Swatch>[
     for (final (i, t) in <double>[-0.45, -0.25, 0.2, 0.4].indexed)

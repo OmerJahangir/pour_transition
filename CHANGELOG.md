@@ -1,3 +1,15 @@
+## Unreleased
+
+* The pour now opens out from the tap like a turning wheel instead of
+  growing as a round blob. The lobed shape zooms up from the tap while it
+  turns and unwinds, with a light spray of holes and droplets near the
+  front, then comes to rest. The drain plays the same motion backwards.
+* Removed the `color` option and the tint band that led the front. The
+  new screen now shows through the edge directly.
+* Default durations are now 1500 ms both ways, with a new smooth
+  `PourTransition.defaultCurve`. The drain uses
+  `PourTransition.defaultReverseCurve` unless `reverseCurve` is given.
+
 ## 0.1.0
 
 * Initial release.

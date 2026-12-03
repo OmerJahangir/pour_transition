@@ -6,10 +6,10 @@ import 'pour_shader.dart';
 import 'pour_transition.dart';
 
 /// Default forward duration of a pour.
-const Duration kPourDuration = Duration(milliseconds: 650);
+const Duration kPourDuration = Duration(milliseconds: 1500);
 
 /// Default reverse (drain) duration of a pour.
-const Duration kPourReverseDuration = Duration(milliseconds: 480);
+const Duration kPourReverseDuration = Duration(milliseconds: 1500);
 
 /// Builds the pour transition, with the edge back swipe when [allowBackGesture]
 /// is true, for any [PageRoute].
@@ -23,7 +23,6 @@ Widget buildPourTransition<T>({
   required ValueNotifier<Offset?> pull,
   required bool allowBackGesture,
   Offset? origin,
-  Color? color,
   Curve curve = PourTransition.defaultCurve,
   Curve? reverseCurve,
   double wobble = 1,
@@ -45,7 +44,6 @@ Widget buildPourTransition<T>({
   return PourTransition(
     animation: animation,
     origin: origin,
-    color: color,
     curve: curve,
     reverseCurve: reverseCurve,
     wobble: wobble,
@@ -68,7 +66,6 @@ abstract class _PourRouteBase<T> extends PageRoute<T> {
 
   Widget _buildContent(BuildContext context);
   Offset? get _origin;
-  Color? get _color;
   Duration get _duration;
   Duration get _reverseDuration;
   Curve get _curve;
@@ -130,7 +127,6 @@ abstract class _PourRouteBase<T> extends PageRoute<T> {
       allowBackGesture:
           _allowBackGesture ?? pourBackGestureDefault(defaultTargetPlatform),
       origin: _origin,
-      color: _color,
       curve: _curve,
       reverseCurve: _reverseCurve,
       wobble: _wobble,
@@ -146,7 +142,6 @@ abstract class _PourRouteBase<T> extends PageRoute<T> {
 ///   onTap: (origin) => Navigator.of(context).push(
 ///     PourPageRoute<void>(
 ///       origin: origin,
-///       color: swatch,
 ///       builder: (context) => DetailScreen(color: swatch),
 ///     ),
 ///   ),
@@ -161,7 +156,6 @@ class PourPageRoute<T> extends _PourRouteBase<T> {
   PourPageRoute({
     required this.builder,
     this.origin,
-    this.color,
     this.duration = kPourDuration,
     this.reverseDuration = kPourReverseDuration,
     this.curve = PourTransition.defaultCurve,
@@ -181,10 +175,6 @@ class PourPageRoute<T> extends _PourRouteBase<T> {
   /// of the screen. See [PourTapRegion] and [PourTransition.originOf].
   final Offset? origin;
 
-  /// Optional colour that leads the pour front before the screen shows
-  /// through.
-  final Color? color;
-
   /// How long the pour takes when pushed.
   final Duration duration;
 
@@ -194,7 +184,8 @@ class PourPageRoute<T> extends _PourRouteBase<T> {
   /// Curve of the pour when pushed.
   final Curve curve;
 
-  /// Curve of the drain when popped. Defaults to [curve].
+  /// Curve of the drain when popped. Defaults to
+  /// [PourTransition.defaultReverseCurve].
   final Curve? reverseCurve;
 
   /// How wobbly the liquid edge is, 0 to 3. 0 is a clean circle.
@@ -212,9 +203,6 @@ class PourPageRoute<T> extends _PourRouteBase<T> {
 
   @override
   Offset? get _origin => origin;
-
-  @override
-  Color? get _color => color;
 
   @override
   Duration get _duration => duration;
@@ -256,7 +244,6 @@ class PourPage<T> extends Page<T> {
   const PourPage({
     required this.child,
     this.origin,
-    this.color,
     this.duration = kPourDuration,
     this.reverseDuration = kPourReverseDuration,
     this.curve = PourTransition.defaultCurve,
@@ -281,9 +268,6 @@ class PourPage<T> extends Page<T> {
   /// of the screen.
   final Offset? origin;
 
-  /// Optional colour that leads the pour front.
-  final Color? color;
-
   /// How long the pour takes when pushed.
   final Duration duration;
 
@@ -293,7 +277,8 @@ class PourPage<T> extends Page<T> {
   /// Curve of the pour when pushed.
   final Curve curve;
 
-  /// Curve of the drain when popped. Defaults to [curve].
+  /// Curve of the drain when popped. Defaults to
+  /// [PourTransition.defaultReverseCurve].
   final Curve? reverseCurve;
 
   /// How wobbly the liquid edge is, 0 to 3.
@@ -333,9 +318,6 @@ class _PageBasedPourRoute<T> extends _PourRouteBase<T> {
 
   @override
   Offset? get _origin => _page.origin;
-
-  @override
-  Color? get _color => _page.color;
 
   @override
   Duration get _duration => _page.duration;

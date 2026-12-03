@@ -27,7 +27,6 @@ class PourExampleApp extends StatefulWidget {
 
 class _PourExampleAppState extends State<PourExampleApp> {
   bool _reduceMotion = false;
-  bool _leadWithTint = true;
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +54,7 @@ class _PourExampleAppState extends State<PourExampleApp> {
       ),
       home: SwatchGridScreen(
         reduceMotion: _reduceMotion,
-        leadWithTint: _leadWithTint,
         onReduceMotion: (value) => setState(() => _reduceMotion = value),
-        onLeadWithTint: (value) => setState(() => _leadWithTint = value),
       ),
     );
   }
@@ -67,15 +64,11 @@ class SwatchGridScreen extends StatelessWidget {
   const SwatchGridScreen({
     super.key,
     required this.reduceMotion,
-    required this.leadWithTint,
     required this.onReduceMotion,
-    required this.onLeadWithTint,
   });
 
   final bool reduceMotion;
-  final bool leadWithTint;
   final ValueChanged<bool> onReduceMotion;
-  final ValueChanged<bool> onLeadWithTint;
 
   @override
   Widget build(BuildContext context) {
@@ -105,11 +98,6 @@ class SwatchGridScreen extends StatelessWidget {
                 runSpacing: 8,
                 children: <Widget>[
                   FilterChip(
-                    label: const Text('Lead with a tint'),
-                    selected: leadWithTint,
-                    onSelected: onLeadWithTint,
-                  ),
-                  FilterChip(
                     label: const Text('Reduce motion'),
                     selected: reduceMotion,
                     onSelected: onReduceMotion,
@@ -135,11 +123,7 @@ class SwatchGridScreen extends StatelessWidget {
                     onTap: (origin) => Navigator.of(context).push(
                       PourPageRoute<void>(
                         origin: origin,
-                        color: leadWithTint ? swatch.lead : null,
-                        builder: (_) => DetailScreen(
-                          swatch: swatch,
-                          leadWithTint: leadWithTint,
-                        ),
+                        builder: (_) => DetailScreen(swatch: swatch),
                       ),
                     ),
                   );
@@ -170,8 +154,8 @@ class AboutScreen extends StatelessWidget {
             'This screen is a plain MaterialPageRoute. It pours in from the '
             'button you tapped because the app sets PourPageTransitionsBuilder '
             'in its PageTransitionsTheme.\n\n'
-            'Swatches use PourPageRoute with the exact tap position and a '
-            'deeper shade leading the front. On iOS, swipe from the left '
+            'Swatches use PourPageRoute with the exact tap position. On '
+            'iOS, swipe from the left '
             'edge to drain a screen back.\n\n'
             'Turn on "Reduce motion" (or the system setting) to get a plain '
             'fade instead.',
